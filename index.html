@@ -1,411 +1,371 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Teste - Competências Emocionais</title>
-
-  <style>
-    :root{
-      --bg:#f3f5f8;
-      --card:#ffffff;
-      --text:#0f172a;
-      --muted:#475569;
-      --border:#e5e7eb;
-      --shadow:0 10px 30px rgba(15,23,42,.10);
-      --btn:#e67e22;
-      --btnHover:#d87018;
-      --error:#dc2626;
-      --ok:#16a34a;
-    }
-
-    *{ box-sizing:border-box }
-
-    body{
-      margin:0;
-      font-family: Arial, Helvetica, sans-serif;
-      background:var(--bg);
-      color:var(--text);
-    }
-
-    .page{
-      min-height:100vh;
-      display:flex;
-      align-items:flex-start;
-      justify-content:center;
-      padding:16px 16px 40px;
-    }
-
-    .container{
-      width:min(920px, 100%);
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      gap:10px;
-    }
-
-    .logo img{
-      max-width:220px;
-      width:100%;
-      height:auto;
-      display:block;
-    }
-
-    .card{
-      width:100%;
-      background:var(--card);
-      border:1px solid var(--border);
-      border-radius:18px;
-      box-shadow:var(--shadow);
-      padding:42px 42px 34px;
-    }
-
-    h1{
-      margin:0;
-      text-align:center;
-      font-size:34px;
-      color:#0b2a5b;
-    }
-
-    .subtitle{
-      margin:14px auto 28px;
-      max-width:720px;
-      text-align:center;
-      color:var(--muted);
-      line-height:1.55;
-      font-size:15px;
-      white-space:pre-line;
-    }
-
-    form{
-      max-width:740px;
-      margin:0 auto;
-    }
-
-    .row{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:12px;
-    }
-
-    label{
-      display:block;
-      font-size:14px;
-      margin:14px 0 6px;
-      color:#334155;
-    }
-
-    .req{
-      color:var(--error);
-      font-weight:800;
-      margin-left:4px;
-    }
-
-    input{
-      width:100%;
-      padding:14px;
-      border-radius:10px;
-      border:1px solid var(--border);
-      font-size:15px;
-      outline:none;
-      background:#fff;
-      transition:border-color .15s, box-shadow .15s, background .15s;
-    }
-
-    input:focus{
-      border-color:#94a3b8;
-      box-shadow:0 0 0 3px rgba(148,163,184,.25);
-    }
-
-    input.is-invalid{
-      border-color:var(--error);
-      box-shadow:0 0 0 3px rgba(220,38,38,.15);
-      background:#fff7f7;
-    }
-
-    input.is-valid{
-      border-color:rgba(22,163,74,.65);
-      box-shadow:0 0 0 3px rgba(22,163,74,.12);
-      background:#f7fff9;
-    }
-
-    .error{
-      font-size:12px;
-      color:var(--error);
-      margin-top:6px;
-      display:none;
-    }
-
-    .btn{
-      margin-top:26px;
-      width:100%;
-      padding:14px;
-      border:0;
-      border-radius:12px;
-      background:var(--btn);
-      color:#fff;
-      font-weight:800;
-      font-size:16px;
-      cursor:pointer;
-      transition:opacity .15s, background .15s;
-    }
-
-    .btn:hover{ background:var(--btnHover); }
-
-    .btn:disabled{
-      opacity:.65;
-      cursor:not-allowed;
-    }
-
-    .hint{
-      margin-top:12px;
-      text-align:center;
-      font-size:12px;
-      color:#64748b;
-    }
-
-    @media (max-width:600px){
-      .card{ padding:26px 18px; }
-      h1{ font-size:24px; }
-      .logo img{ max-width:160px; }
-      .subtitle{ font-size:14px; margin-bottom:18px; }
-      .row{ grid-template-columns:1fr; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapeamento de Potenciais Humanos - GPH</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+:root{--accent:#0F52A0;--accent-weak:rgba(15,82,160,.12);--accent-bd:rgba(15,82,160,.45);
+--red:#C8102E;--red-weak:rgba(200,16,46,.10);
+--bg:#f6f7fb;--card:#fff;--bd:#e7e7e7;--text:#15171c;--muted:#6a7180;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 40px}
+.card{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 10px 28px rgba(0,0,0,.06);margin-bottom:14px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:20px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px}
+.logo{text-align:center;margin-bottom:14px}
+.logo img{height:46px;width:auto}
+#scCad h1,#scCad .sub{text-align:center}
+label.fld{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input[type=text],input[type=email]{width:100%;padding:12px;border:1px solid var(--bd);border-radius:12px;font-size:16px;outline:none}
+input.bad{border-color:#e4572e;background:#fff7f5}
+.err{color:#e4572e;font-size:13px;margin-top:4px;display:none}
+.step{margin:4px 0 10px;color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.bar{height:8px;background:#ececf1;border-radius:99px;overflow:hidden;margin-top:8px}
+.fill{height:100%;background:var(--accent);width:0;transition:width .3s}
+.q{margin:0 0 18px}
+.qt{font-weight:600;margin-bottom:10px}.qt .n{color:var(--accent);font-weight:800;margin-right:6px}
+.opt{display:block;border:1.5px solid var(--bd);border-radius:14px;padding:13px 14px;margin:8px 0;cursor:pointer;font-size:15px;transition:.12s}
+.opt:hover{border-color:var(--accent-bd)}.opt.sel{background:var(--accent-weak);border-color:var(--accent)}
+.actions{display:flex;gap:10px;margin-top:8px}
+.btn{padding:14px;border:0;border-radius:14px;font-weight:800;font-size:16px;cursor:pointer}
+.btn-p{background:var(--accent);color:#fff;flex:1}.btn-p:disabled{opacity:.4;cursor:not-allowed}
+.btn-o{background:#fff;border:1.5px solid var(--bd)}
+.hide{display:none}
+.tri{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.tag{border:1.5px solid var(--bd);border-radius:12px;padding:10px 12px;flex:1;min-width:150px}
+.tag .r{font-size:12px;color:var(--muted);font-weight:700}.tag .nm{font-weight:800;margin:2px 0}.tag .sc{font-size:12px;color:var(--muted)}
+.tag.p1{border-color:var(--red);background:var(--red-weak)}
+.barrow{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px}
+.barrow .lb{width:150px;flex:none}.barrow .track{flex:1;height:10px;background:#ececf1;border-radius:99px;overflow:hidden}
+.barrow .v{height:100%;background:var(--accent)}.barrow .pc{width:30px;text-align:right;color:var(--muted)}
+.sec{margin-top:16px}.sec h3{font-size:15px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:0 0 8px}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0}
+.camadas{display:grid;gap:8px;margin-top:6px}
+.cam{border:1.5px solid var(--bd);border-radius:12px;padding:12px}
+.cam .k{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--accent);font-weight:800}
+.cam .v{font-size:15px;margin-top:2px}
+.gestor{background:#13151b;color:#eef0f4;border-radius:16px;padding:18px;margin-top:14px}
+.gestor h3{color:#8fb8e8}.gestor ul li{margin:4px 0}
+.pill{display:inline-block;background:var(--red-weak);color:var(--red);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700;margin-top:6px}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.banner{background:#f0fbf3;border:1px solid #bfe6cc;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px;display:none}
+</style>
 </head>
-
 <body>
-  <div class="page">
-    <div class="container">
+<div class="wrap">
 
-      <div class="logo">
-        <img src="logo-atrius.png" alt="Logo da Empresa">
-      </div>
+  <section id="scCad" class="card">
+    <div class="logo"><img src="logo-atrius.png" alt="Atrius"></div>
+    <h1>Mapeamento de Potenciais Humanos - GPH</h1>
+    <p class="sub">Não existe resposta certa ou errada, e nenhum perfil é melhor que o outro.<br><br>Escolha a que mais se parece contigo. Seja o mais verdadeiro possível. Às vezes nenhuma vai ser exata, escolhe a mais próxima. Não pense muito.</p>
+    <label class="fld">Nome</label><input id="nome" type="text" placeholder="Ex: João">
+    <div class="err" id="eNome">Preenche o nome.</div>
+    <label class="fld">Sobrenome</label><input id="sobrenome" type="text" placeholder="Ex: da Silva">
+    <div class="err" id="eSob">Preenche o sobrenome.</div>
+    <label class="fld">E-mail</label><input id="email" type="email" placeholder="ex: joao@email.com">
+    <div class="err" id="eMail">Coloca um e-mail válido.</div>
+    <label class="fld">Telefone (com DDD)</label><input id="tel" type="text" placeholder="(51) 99999-9999" maxlength="15">
+    <div class="err" id="eTel">Coloca o telefone com DDD.</div>
+    <div class="actions" style="margin-top:16px"><button class="btn btn-p" id="btnStart">Começar</button></div>
+  </section>
 
-      <div class="card">
-        <h1>Teste - Competências Emocionais</h1>
-
-        <div class="subtitle">
-Estas questões fazem parte da entrevista e não têm respostas certas ou erradas
-Têm como objetivo principal conhecê-lo(a) melhor, por isso responda com muita sinceridade!
-
-Utilize o tempo que julgar necessário.
-        </div>
-
-        <form id="leadForm" novalidate>
-          <div class="row">
-            <div>
-              <label for="nome">Nome<span class="req">*</span></label>
-              <input id="nome" autocomplete="given-name" placeholder="Ex: Maria">
-              <div class="error" id="errNome">Informe seu nome.</div>
-            </div>
-
-            <div>
-              <label for="sobrenome">Sobrenome<span class="req">*</span></label>
-              <input id="sobrenome" autocomplete="family-name" placeholder="Ex: Silva">
-              <div class="error" id="errSobrenome">Informe seu sobrenome.</div>
-            </div>
-          </div>
-
-          <label for="email">Email<span class="req">*</span></label>
-          <input id="email" autocomplete="email" inputmode="email" placeholder="ex: maria@empresa.com">
-          <div class="error" id="errEmail">Informe um e-mail válido.</div>
-
-          <label for="telefone">Telefone (DDD + número)<span class="req">*</span></label>
-          <input id="telefone" autocomplete="tel" inputmode="numeric" placeholder="(51) 99999-9999" maxlength="15">
-          <div class="error" id="errTelefone">Informe um telefone válido (10 ou 11 dígitos com DDD).</div>
-
-          <button class="btn" id="btnStart" type="submit" disabled>Iniciar Teste</button>
-
-          <div class="hint">
-            Ao continuar, seus dados serão utilizados junto do resultado final.
-          </div>
-        </form>
-      </div>
-
+  <section id="scQ" class="card hide">
+    <div class="step" id="blocoNome"></div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <h2 id="blocoTit" style="margin-top:12px">Marca a que mais é tu</h2>
+    <p class="sub">Nem sempre uma vai ser perfeita. Escolhe a mais próxima.</p>
+    <div id="qbox" style="margin-top:14px"></div>
+    <div class="actions">
+      <button class="btn btn-o" id="btnBack">Voltar</button>
+      <button class="btn btn-p" id="btnNext" disabled>Continuar</button>
     </div>
+  </section>
+
+  <section id="scRes" class="card hide"></section>
+</div>
+
+<script>
+const BLOCOS=[
+{nome:"Parte 1 de 3",q:[
+  {p:"Como tu era na adolescência:",o:[[1,"certinho(a), fazia tudo como mandava, odiava errar"],[4,"diferente, intenso(a), me sentia fora do comum"],[7,"inventava coisas, fazia piada, pulava de uma ideia pra outra"]]},
+  {p:"O que mais te incomoda no trabalho:",o:[[2,"clima frio e falta de reconhecimento"],[5,"pressão por decisão rápida e coisa sem lógica"],[8,"falta de autonomia e enrolação"]]},
+  {p:"Nos teus relacionamentos, teu papel é mais:",o:[[3,"gosto de ser exemplo, em crescimento e conquista"],[6,"sou protetor(a) e atento(a), mas só confio com o tempo"],[9,"evito conflito, escuto mais do que falo"]]},
+  {p:"Numa decisão difícil, o que pesa mais:",o:[[1,"o que é certo e responsável, mesmo sendo mais difícil"],[2,"como vai afetar os outros, se alguém se magoa"],[3,"o que me leva mais rápido ao resultado"]]},
+  {p:"Quando ninguém vê, o que mais te incomoda em ti:",o:[[4,"me sentir vazio(a) ou desconectado(a) de quem eu sou"],[5,"ter ficado só pensando e não ter agido"],[6,"ter sido inseguro(a) demais, dominado(a) pela ansiedade"]]},
+  {p:"Lá na tua juventude, tu era mais o que:",o:[[7,"agitado(a), cheio(a) de ideia, nunca parava quieto(a)"],[8,"já liderava a galera, não aceitava ser mandado(a)"],[9,"evitava briga, tentava agradar todo mundo"]]},
+  {p:"No ambiente de trabalho, o que mais te irrita:",o:[[1,"desorganização e gente que faz de qualquer jeito"],[5,"me apressarem antes de eu entender direito"],[9,"conflito, clima tenso e competição exagerada"]]},
+  {p:"Com as pessoas próximas, teu jeito é:",o:[[2,"acolho, ajudo e estou sempre disponível"],[6,"fico de olho, cuido, mas custo a abrir"],[7,"levo leveza e diversão, fujo de peso"]]},
+  {p:"Na hora de decidir algo importante, o que vale mais:",o:[[3,"o caminho que entrega resultado mais rápido"],[4,"o que faz sentido e me mantém fiel a mim"],[8,"o que me mantém no controle e garante o resultado"]]},
+  {p:"No teu íntimo, o que mais te pesa:",o:[[1,"ter deixado passar algo errado, não ter feito o meu melhor"],[6,"ter deixado o medo e a dúvida me dominarem"],[8,"ter agido com dureza e magoado alguém"]]},
+  {p:"Pensando em quando tu era menino(a), tu era:",o:[[2,"querido(a), cheio(a) de amigos, gostava de ajudar"],[4,"sonhador(a), sensível, não me encaixava na turma"],[9,"tranquilo(a), de boa com todos, sem arrumar treta"]]},
+  {p:"O que te tira do sério no serviço:",o:[[3,"lentidão e falta de metas e resultado"],[5,"pressão por decisão rápida e coisa sem lógica"],[7,"regra demais e rotina repetitiva"]]},
+]},
+{nome:"Parte 2 de 3",q:[
+  {p:"Na família e nas amizades, tu é mais:",o:[[1,"cuido das responsabilidades e mostro o que é certo"],[4,"busco conexão profunda e conversa que tem sentido"],[7,"sou quem anima e descontrai"]]},
+  {p:"Quando tu precisa escolher, o que manda:",o:[[2,"não machucar ninguém no caminho"],[5,"o que é mais lógico e bem pensado a longo prazo"],[8,"ficar no comando e não depender de ninguém"]]},
+  {p:"O que mais te incomoda em ti mesmo(a):",o:[[3,"perceber que não me destaquei, que não fui reconhecido(a)"],[6,"ter sido inseguro(a) demais, dominado(a) pela ansiedade"],[9,"ter engolido minha vontade só pra não brigar"]]},
+  {p:"Como tu era na adolescência:",o:[[1,"regrado(a), responsável, levava tudo a sério"],[2,"atencioso(a), sempre perto dos amigos e da família"],[3,"competitivo(a), queria me destacar e vencer"]]},
+  {p:"O que mais te incomoda no trabalho:",o:[[4,"rotina engessada e tarefa sem propósito"],[5,"me apressarem antes de eu entender direito"],[6,"mudança repentina e instabilidade"]]},
+  {p:"Nos teus relacionamentos, teu papel é mais:",o:[[7,"levo leveza e diversão, fujo de peso"],[8,"protejo e lidero, mas quero que me acompanhem"],[9,"sou quem apazigua e segura a paz"]]},
+  {p:"Numa decisão difícil, o que pesa mais:",o:[[1,"fazer o que é certo, custe o que custar"],[5,"pensar bem e não agir no impulso"],[9,"o que evita conflito e mantém a harmonia"]]},
+  {p:"Quando ninguém vê, o que mais te incomoda em ti:",o:[[2,"sentir que não fui querido(a) ou que se afastaram de mim"],[6,"ter deixado o medo e a dúvida me dominarem"],[7,"não ter tido resultado por deixar coisa pela metade"]]},
+  {p:"Lá na tua juventude, tu era mais o que:",o:[[3,"ambicioso(a), queria ser o(a) melhor em tudo"],[4,"diferente, intenso(a), me sentia fora do comum"],[8,"cabeça-dura, dava as cartas e peitava quem mandava"]]},
+  {p:"No ambiente de trabalho, o que mais te irrita:",o:[[1,"serviço mal feito e cada um fazendo de um jeito"],[6,"ninguém saber pra onde vai, tudo incerto"],[8,"ter que pedir aval pra tudo, chefia que não decide"]]},
+  {p:"Com as pessoas próximas, teu jeito é:",o:[[2,"sou o ombro amigo, que todos procuram"],[4,"quero intimidade de verdade, não conversa fiada"],[9,"evito conflito, escuto mais do que falo"]]},
+  {p:"Na hora de decidir algo importante, o que vale mais:",o:[[3,"o que me leva mais rápido ao resultado"],[5,"o que é mais lógico e bem pensado a longo prazo"],[7,"o que me dá mais liberdade e opções"]]},
+]},
+{nome:"Parte 3 de 3",q:[
+  {p:"No teu íntimo, o que mais te pesa:",o:[[1,"ter feito nas coxas, fora do meu padrão"],[4,"sentir que ninguém me entende de verdade"],[7,"ter largado coisa importante pela metade"]]},
+  {p:"Pensando em quando tu era menino(a), tu era:",o:[[2,"querido(a), cheio(a) de amigos, gostava de ajudar"],[5,"reservado(a), gostava de aprender sozinho(a)"],[8,"já liderava a galera, não aceitava ser mandado(a)"]]},
+  {p:"O que te tira do sério no serviço:",o:[[3,"trabalhar muito e ninguém ver o resultado"],[6,"mudança repentina e instabilidade"],[9,"gente batendo boca e disputa o tempo todo"]]},
+  {p:"Na família e nas amizades, tu é mais:",o:[[1,"sou quem organiza e puxa a responsabilidade"],[2,"acolho, ajudo e estou sempre disponível"],[3,"gosto que nos vejam bem, em cima, dando certo"]]},
+  {p:"Quando tu precisa escolher, o que manda:",o:[[4,"se aquilo combina comigo de verdade"],[5,"pensar bem e não agir no impulso"],[6,"o que traz mais segurança e reduz risco"]]},
+  {p:"O que mais te incomoda em ti mesmo(a):",o:[[7,"não ter tido resultado por deixar coisa pela metade"],[8,"ter passado por cima e magoado alguém"],[9,"ter me calado e engolido o que eu queria"]]},
+  {p:"Como tu era na adolescência:",o:[[1,"certinho(a), fazia tudo como mandava, odiava errar"],[5,"observador(a), mais na minha, curioso(a) pelas coisas"],[9,"evitava briga, tentava agradar todo mundo"]]},
+  {p:"O que mais te incomoda no trabalho:",o:[[2,"gente distante, sem consideração com o outro"],[6,"ninguém saber pra onde vai, tudo incerto"],[7,"controle demais e sempre a mesma coisa"]]},
+  {p:"Nos teus relacionamentos, teu papel é mais:",o:[[3,"gosto de ser exemplo, em crescimento e conquista"],[4,"busco conexão profunda e conversa que tem sentido"],[8,"puxo a frente e cuido dos meus"]]},
+  {p:"Numa decisão difícil, o que pesa mais:",o:[[1,"o que é certo e responsável, mesmo sendo mais difícil"],[6,"não cair numa furada, jogar seguro"],[8,"o que me mantém no controle e garante o resultado"]]},
+  {p:"Quando ninguém vê, o que mais te incomoda em ti:",o:[[2,"sentir que não fui importante pra ninguém"],[4,"me sentir vazio(a) ou desconectado(a) de quem eu sou"],[9,"ter engolido minha vontade só pra não brigar"]]},
+  {p:"Lá na tua juventude, tu era mais o que:",o:[[3,"competitivo(a), queria me destacar e vencer"],[5,"reservado(a), gostava de aprender sozinho(a)"],[7,"inventava coisas, fazia piada, pulava de uma ideia pra outra"]]},
+]},
+];
+
+const TIPOS={
+1:{perfil:"Persistente",gph:"Disciplina",fm:"Manutenção",motivacao:"Fazer o certo",medo:"Errar",acao:"Corrigir",vicio:"Raiva",pot:"Organização, Precisão, Responsabilidade",
+ forcas:["Termina o que começa","Organiza processos confusos","Entrega com qualidade e no prazo"],
+ melhorar:["Resiste a mudar o método depois de definido","Desconforto com o improviso","Cobra dos outros o padrão que cobra de si"],
+ rende:["Conferir antes de sair","Organizar processo que se repete","Controlar prazo e pendência"],
+ desgasta:["Tarefa sem critério de conclusão","Cada um trabalhando de um jeito","Mudança de última hora sem explicação"],
+ convOk:"Dizer o que precisa, de que forma e até quando.",convTrava:"Mudar o combinado sem explicar o motivo.",
+ mov:"Combine o que significa concluído antes de começar. Boa parte do retrabalho nasce da falta desse acordo."},
+2:{perfil:"Confiante",gph:"Autoconfiança",fm:"Manutenção",motivacao:"Ser amado",medo:"Ser ignorado",acao:"Agradar",vicio:"Orgulho",pot:"Comunicação, Empatia, Acolhimento",
+ forcas:["Cria vínculo rápido com qualquer pessoa","Percebe o que o colega não verbaliza","Melhora o clima da equipe"],
+ melhorar:["Dificuldade em dizer não","Assume demais pra não decepcionar","Precisa de aprovação pra se sentir bem"],
+ rende:["Atender cliente e público","Treinar e integrar quem chegou","Resolver atrito entre colegas"],
+ desgasta:["Trabalho sem contato com pessoas","Ambiente frio ou muito competitivo","Ser ignorado na decisão"],
+ convOk:"Reconhecer em público e corrigir em particular.",convTrava:"Crítica seca e direta, sem passar pelo vínculo antes.",
+ mov:"Confere a tua agenda antes de aceitar. Tu diz sim rápido demais e sente o custo só depois. Nem todo pedido é teu pra resolver."},
+3:{perfil:"Realizador",gph:"Desempenho",fm:"Transição",motivacao:"Ser admirado",medo:"Fracassar",acao:"Realizar",vicio:"Vaidade",pot:"Foco em meta, Eficiência, Agilidade",
+ forcas:["Transforma meta em ação rapidamente","Mantém o foco no que gera resultado","Contagia a equipe com energia"],
+ melhorar:["Atropela o processo pra ganhar tempo","Dificuldade em desacelerar","Impaciência com ritmo diferente"],
+ rende:["Assumir meta com prazo","Negociar e vender","Destravar entrega atrasada"],
+ desgasta:["Meta indefinida ou que muda sempre","Processo lento e burocrático","Reunião longa sem decisão"],
+ convOk:"Falar de resultado, prazo e ganho, com tom ágil e objetivo.",convTrava:"Explicação longa antes de chegar ao ponto.",
+ mov:"Combina o ritmo com quem depende de ti. O que pra ti é agilidade, pro colega pode ser atropelo. E o teu valor não é a tua última entrega."},
+4:{perfil:"Original",gph:"Autenticidade",fm:"Transformação",motivacao:"Ser original",medo:"Ser comum",acao:"Fazer diferente",vicio:"Inveja",pot:"Criatividade, Originalidade, Sensibilidade",
+ forcas:["Cria solução fora do caminho óbvio","Percebe o que ninguém está dizendo","Dá acabamento e cuidado ao que entrega"],
+ melhorar:["Oscila conforme o estado do dia","Se compara e sai perdendo","Desliga da tarefa sem sentido"],
+ rende:["Criar algo do zero","Melhorar o que ficou sem identidade","Comunicar com a cara da empresa"],
+ desgasta:["Tarefa repetitiva e sem propósito","Ser tratado como mais um","Ambiente superficial ou artificial"],
+ convOk:"Valorizar a visão dele e explicar o propósito antes da tarefa.",convTrava:"Comparar o desempenho dele com o de outra pessoa.",
+ mov:"Nem toda tarefa vai ter sentido, e tudo bem. Acha o sentido no conjunto, e combina prazo mesmo sem estar inspirado."},
+5:{perfil:"Planejador",gph:"Razão",fm:"Transição",motivacao:"Compreender",medo:"Ser impulsivo",acao:"Analisar",vicio:"Avareza",pot:"Análise, Raciocínio crítico, Especialização",
+ forcas:["Decide com fundamento, não por impulso","Enxerga o risco que os outros não viram","Domina o assunto com profundidade"],
+ melhorar:["Demora a decidir esperando mais dado","Fica distante e parece desinteressado","Explica demais quando bastava responder"],
+ rende:["Levantar informação antes da decisão","Analisar problema que se repete","Planejar e dimensionar"],
+ desgasta:["Decidir sem informação suficiente","Interrupção constante na concentração","Pressão emocional pra acelerar"],
+ convOk:"Trazer dado e respeitar o tempo de análise dele.",convTrava:"Cobrar decisão na hora e interromper a concentração.",
+ mov:"Defina o ponto em que a informação já basta. E responda antes de explicar: comece pela conclusão."},
+6:{perfil:"Prudente",gph:"Prudência",fm:"Manutenção",motivacao:"Ter segurança",medo:"Ser traído",acao:"Seguir a regra",vicio:"Medo",pot:"Cautela, Prevenção, Lealdade, Comprometimento",
+ forcas:["Antecipa o problema antes de aparecer","Sustenta o combinado sob pressão","Cria estabilidade pro time trabalhar"],
+ melhorar:["Adia a decisão buscando mais garantia","Vê ameaça onde ainda não há","Resiste à mudança antes de avaliar"],
+ rende:["Prever o que pode dar errado","Cuidar do que não pode falhar","Conferir prazo, garantia e cláusula"],
+ desgasta:["Mudança repentina sem aviso","Liderança incoerente ou imprevisível","Decidir sozinho e no escuro"],
+ convOk:"Trazer clareza, cumprir o combinado e responder aos questionamentos dele.",convTrava:"Mudar o combinado sem avisar e minimizar o alerta dele.",
+ mov:"Defina o limite da checagem. Depois de duas conferidas, o risco que resta é o risco normal. Confia mais no teu julgamento."},
+7:{perfil:"Otimista",gph:"Entusiasmo",fm:"Transformação",motivacao:"Liberdade",medo:"Sentir-se preso",acao:"Mudar o foco",vicio:"Gula",pot:"Energia, Flexibilidade, Improvisação",
+ forcas:["Retoma o que estava parado","Melhora o clima no momento tenso","Constrói alternativa quando o plano falha"],
+ melhorar:["Inicia mais frentes do que conclui","Perde interesse quando vira rotina","Dispersa entre várias frentes"],
+ rende:["Resolver o imprevisto","Iniciar projeto novo","Conduzir várias frentes ao mesmo tempo"],
+ desgasta:["Tarefa repetitiva e sem variação","Controle excessivo sobre o método","Ambiente tenso e sem convivência"],
+ convOk:"Apresentar o desafio como oportunidade e dar espaço pra ele propor o caminho.",convTrava:"Engessar o método e abrir listando tudo que pode dar errado.",
+ mov:"Termina antes de começar outra. O teu problema raramente é capacidade, é acúmulo de coisa inacabada. Anota o que assumiu."},
+8:{perfil:"Dominante",gph:"Comando",fm:"Transformação",motivacao:"Dominar",medo:"Ser subjugado",acao:"Confrontar",vicio:"Luxúria (excesso)",pot:"Assertividade, Liderança, Decisão rápida",
+ forcas:["Assume a frente antes de pedirem","Decide sob pressão sem travar","Protege a equipe da pressão externa"],
+ melhorar:["Centraliza a decisão","O tom objetivo soa como confronto","Faz sozinho em vez de dividir"],
+ rende:["Assumir projeto travado","Conduzir negociação difícil","Decidir em cenário incerto"],
+ desgasta:["Falta de autonomia","Pedir aprovação pra cada passo","Rodeio e falta de posição"],
+ convOk:"Ser firme e objetivo, e dar espaço pra ele decidir.",convTrava:"Dar ordem sem explicar o objetivo e corrigir na frente da equipe.",
+ mov:"Pergunta antes de decidir. Tu acerta muito e mesmo assim perde adesão por não ter consultado. Dividir sai mais barato no mês seguinte."},
+9:{perfil:"Harmonizador",gph:"Mediação",fm:"Transição",motivacao:"Harmonizar",medo:"Conflito",acao:"Apaziguar",vicio:"Preguiça",pot:"Diplomacia, Conciliação, Paciência, Escuta",
+ forcas:["Aproxima pessoas que não se entendem","Escuta sem julgar e sem interromper","Estabiliza o clima no momento tenso"],
+ melhorar:["Adia a decisão pra não desagradar","Não diz o que pensa pra evitar atrito","Cede demais e depois se ressente"],
+ rende:["Mediar conflito","Ouvir o que ninguém está dizendo","Trabalhar em conjunto"],
+ desgasta:["Clima de briga aberta","Ter que escolher um lado","Pressão pra decidir rápido"],
+ convOk:"Tom calmo, convidar a participar e valorizar a contribuição dele.",convTrava:"Pressionar por resposta imediata e cobrar em tom agressivo.",
+ mov:"Diz o que tu pensa na hora. Guardar pra não gerar atrito acumula ressentimento. Quase sempre o outro nem registra o atrito que tu temeu."}
+};
+const FORCA={1:"Manutenção",2:"Manutenção",6:"Manutenção",3:"Transição",5:"Transição",9:"Transição",4:"Transformação",7:"Transformação",8:"Transformação"};
+const DESEMPATE=[3,6,9,1,4,7,2,5,8];
+
+let lead={},bi=0,ans={};
+const $=id=>document.getElementById(id);
+function mkErr(inp,id,ok){inp.classList.toggle('bad',!ok);$(id).style.display=ok?'none':'block';return ok;}
+function vNome(){return mkErr($('nome'),'eNome',$('nome').value.trim().length>=2);}
+function vSob(){return mkErr($('sobrenome'),'eSob',$('sobrenome').value.trim().length>=2);}
+function vMail(){return mkErr($('email'),'eMail',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim()));}
+function vTel(){const d=$('tel').value.replace(/\D/g,'');return mkErr($('tel'),'eTel',d.length===10||d.length===11);}
+$('tel').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,11);
+ if(v.length>6)v=`(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;else if(v.length>2)v=`(${v.slice(0,2)}) ${v.slice(2)}`;else if(v.length>0)v=`(${v}`;e.target.value=v;});
+$('btnStart').addEventListener('click',()=>{
+ if(![vNome(),vSob(),vMail(),vTel()].every(Boolean))return;
+ lead={nome:$('nome').value.trim(),sobrenome:$('sobrenome').value.trim(),
+  nome_completo:`${$('nome').value.trim()} ${$('sobrenome').value.trim()}`,email:$('email').value.trim(),telefone:$('tel').value.trim()};
+ $('scCad').classList.add('hide');$('scQ').classList.remove('hide');renderBloco();scroll(0,0);
+});
+function renderBloco(){
+ const b=BLOCOS[bi];
+ $('blocoNome').textContent=b.nome;
+ $('fill').style.width=(bi/BLOCOS.length*100)+'%';
+ $('btnBack').style.visibility=bi===0?'hidden':'visible';
+ $('btnNext').textContent=bi===BLOCOS.length-1?'Ver resultado':'Continuar';
+ const saved=ans[bi]||{};
+ let h='';
+ b.q.forEach((q,qi)=>{
+  h+=`<div class="q"><div class="qt"><span class="n">${qi+1}.</span>${q.p}</div>`;
+  q.o.forEach(opt=>{const sel=saved[qi]===opt[0]?' sel':'';
+   h+=`<label class="opt${sel}" data-q="${qi}" data-t="${opt[0]}">${opt[1]}</label>`;});
+  h+=`</div>`;
+ });
+ $('qbox').innerHTML=h;
+ $('qbox').querySelectorAll('.opt').forEach(el=>el.addEventListener('click',()=>{
+  const qi=+el.dataset.q;el.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');ans[bi]=ans[bi]||{};ans[bi][qi]=+el.dataset.t;chk();}));
+ chk();scroll(0,0);
+}
+function chk(){$('btnNext').disabled=Object.keys(ans[bi]||{}).length<BLOCOS[bi].q.length;}
+$('btnBack').addEventListener('click',()=>{if(bi>0){bi--;renderBloco();}});
+$('btnNext').addEventListener('click',()=>{
+ if(Object.keys(ans[bi]||{}).length<BLOCOS[bi].q.length){alert('Responde todas pra continuar.');return;}
+ if(bi<BLOCOS.length-1){bi++;renderBloco();}
+ else{$('scQ').classList.add('hide');$('scRes').classList.remove('hide');computar();scroll(0,0);}
+});
+
+function computar(){
+ const sc={};for(let t=1;t<=9;t++)sc[t]=0;
+ BLOCOS.forEach((b,ix)=>Object.values(ans[ix]||{}).forEach(t=>sc[t]+=1));
+ const ordem=Object.keys(sc).map(Number).sort((x,y)=>sc[y]-sc[x]||DESEMPATE.indexOf(x)-DESEMPATE.indexOf(y));
+ renderResultado(ordem.slice(0,3),sc,ordem);
+ enviarEmail(ordem.slice(0,3),sc);
+}
+function dedup(a){const s=new Set(),o=[];a.forEach(x=>{const k=x.toLowerCase();if(!s.has(k)){s.add(k);o.push(x);}});return o;}
+function renderResultado(top3,sc,ordem){
+ const [a,b,c]=top3,T=TIPOS;
+ const cont={};top3.forEach(t=>cont[FORCA[t]]=(cont[FORCA[t]]||0)+1);
+ let fm=FORCA[a],mx=0;Object.entries(cont).forEach(([k,v])=>{if(v>mx){mx=v;fm=k;}});
+ if(Object.values(cont).filter(v=>v===mx).length>1)fm=FORCA[a];
+ const max=Math.max(...Object.values(sc),1);
+ const barras=ordem.map(t=>`<div class="barrow"><div class="lb">${t} · ${T[t].gph}</div><div class="track"><div class="v" style="width:${Math.round(sc[t]/max*100)}%"></div></div><div class="pc">${sc[t]}</div></div>`).join('');
+ const li=x=>x.map(y=>`<li>${y}</li>`).join('');
+ $('scRes').innerHTML=`
+  <div class="logo"><img src="logo-atrius.png" alt="Atrius"></div>
+  <div class="banner" id="mail"></div>
+  <h1>Resultado de ${lead.nome||'Participante'}</h1>
+  <p class="sub">Tua tríade: <b>${a} · ${T[a].perfil}</b>, <b>${b} · ${T[b].perfil}</b> e <b>${c} · ${T[c].perfil}</b>. Força-motriz que domina: <b>${fm}</b>.</p>
+  <div class="tri">${top3.map((t,i)=>`<div class="tag ${i===0?'p1':''}"><div class="r">${i===0?'Principal':'Também forte'}</div><div class="nm">${t} · ${T[t].perfil}</div><div class="sc">Potencial: ${T[t].gph} · ${sc[t]} pts</div></div>`).join('')}</div>
+
+  <div class="sec"><h3>O circuito do teu perfil principal</h3>
+   <div class="camadas">
+    <div class="cam"><div class="k">Potencial (teu forte)</div><div class="v">${T[a].pot}</div></div>
+    <div class="cam"><div class="k">Motivação (o que busca)</div><div class="v">${T[a].motivacao}</div></div>
+    <div class="cam"><div class="k">Medo (o que evita)</div><div class="v">${T[a].medo}</div></div>
+    <div class="cam"><div class="k">Ação automática</div><div class="v">${T[a].acao}</div></div>
+    <div class="cam"><div class="k">Vício emocional (pra cuidar)</div><div class="v">${T[a].vicio}</div></div>
+   </div>
   </div>
 
-  <script>
-    // =========================
-    // CONFIG
-    // =========================
-    const RESPOSTAS_KEY = "respostas";
+  <div class="sec"><h3>Como tu funciona</h3><p>Teu eixo é o <b>${a} · ${T[a].perfil}</b> (Potencial ${T[a].gph}). Com influência do <b>${b} · ${T[b].perfil}</b> e do <b>${c} · ${T[c].perfil}</b>, tu alterna o jeito de agir conforme a situação.</p></div>
+  <div class="sec"><h3>Teus pontos fortes</h3><ul>${li(dedup([...T[a].forcas,...T[b].forcas,...T[c].forcas]).slice(0,7))}</ul></div>
+  <div class="sec"><h3>Pontos de atenção</h3><ul>${li(dedup([...T[a].melhorar,...T[b].melhorar,...T[c].melhorar]).slice(0,7))}</ul></div>
 
-    // ✅ vamos gravar o lead em MAIS DE UMA KEY (compatibilidade com Page1)
-    const LEAD_KEY_MAIN = "atrius_eneagrama_lead_v1";
-    const LEAD_KEY_FALLBACK_1 = "lead";
-    const LEAD_KEY_FALLBACK_2 = "atrius_lead";
-    const LEAD_KEY_FALLBACK_3 = "lead_inicial";
 
-    // ✅ rota RELATIVA (mais segura)
-    const NEXT_PAGE = "pages/page1.html";
-
-    // ✅ controle mestre do teste (para as páginas validarem)
-    const TEST_ID_KEY = "atrius_eneagrama_test_id";
-    const SESSION_ACTIVE_KEY = "atrius_eneagrama_active";
-
-    // =========================
-    // RESET TOTAL AO ENTRAR NO INDEX
-    // (sempre um teste novo)
-    // =========================
-    function hardResetOnEntry(){
-      try{
-        localStorage.removeItem(RESPOSTAS_KEY);
-
-        localStorage.removeItem(LEAD_KEY_MAIN);
-        localStorage.removeItem(LEAD_KEY_FALLBACK_1);
-        localStorage.removeItem(LEAD_KEY_FALLBACK_2);
-        localStorage.removeItem(LEAD_KEY_FALLBACK_3);
-
-        localStorage.setItem(TEST_ID_KEY, String(Date.now()));
-        sessionStorage.setItem(SESSION_ACTIVE_KEY, "1");
-      }catch(e){
-        console.warn("Falha ao limpar storage:", e);
-      }
-    }
-
-    hardResetOnEntry();
-
-    // cobre o caso do usuário voltar pra página inicial via "Voltar"
-    window.addEventListener("pageshow", (ev) => {
-      if (ev && ev.persisted) hardResetOnEntry();
-    });
-
-    // =========================
-    // ELEMENTOS
-    // =========================
-    const nome = document.getElementById("nome");
-    const sobrenome = document.getElementById("sobrenome");
-    const email = document.getElementById("email");
-    const telefone = document.getElementById("telefone");
-    const btnStart = document.getElementById("btnStart");
-
-    const errNome = document.getElementById("errNome");
-    const errSobrenome = document.getElementById("errSobrenome");
-    const errEmail = document.getElementById("errEmail");
-    const errTelefone = document.getElementById("errTelefone");
-
-    function setValid(el, ok){
-      el.classList.remove("is-valid","is-invalid");
-      if(ok === true) el.classList.add("is-valid");
-      if(ok === false) el.classList.add("is-invalid");
-    }
-
-    function showErr(el, show){
-      el.style.display = show ? "block" : "none";
-    }
-
-    function validarNome(show=false){
-      const ok = nome.value.trim().length >= 2;
-      setValid(nome, ok);
-      showErr(errNome, show && !ok);
-      return ok;
-    }
-
-    function validarSobrenome(show=false){
-      const ok = sobrenome.value.trim().length >= 2;
-      setValid(sobrenome, ok);
-      showErr(errSobrenome, show && !ok);
-      return ok;
-    }
-
-    function validarEmail(show=false){
-      const v = email.value.trim();
-      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-      setValid(email, ok);
-      showErr(errEmail, show && !ok);
-      return ok;
-    }
-
-    function validarTelefone(show=false){
-      const digits = telefone.value.replace(/\D/g,"");
-      const ok = digits.length === 10 || digits.length === 11;
-      setValid(telefone, ok);
-      showErr(errTelefone, show && !ok);
-      return ok;
-    }
-
-    function updateButton(){
-      const okAll =
-        validarNome(false) &&
-        validarSobrenome(false) &&
-        validarEmail(false) &&
-        validarTelefone(false);
-
-      btnStart.disabled = !okAll;
-    }
-
-    function formatPhoneBR(digits){
-      let v = String(digits || "").replace(/\D/g,"");
-      if(v.length > 11) v = v.slice(0,11);
-
-      if(v.length === 0) return "";
-      if(v.length < 3) return `(${v}`;
-      if(v.length < 7) return `(${v.slice(0,2)}) ${v.slice(2)}`;
-      if(v.length < 11) return `(${v.slice(0,2)}) ${v.slice(2,6)}-${v.slice(6)}`;
-      return `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
-    }
-
-    nome.addEventListener("input", () => { validarNome(false); updateButton(); });
-    sobrenome.addEventListener("input", () => { validarSobrenome(false); updateButton(); });
-    email.addEventListener("input", () => { validarEmail(false); updateButton(); });
-
-    telefone.addEventListener("input", () => {
-      const d = telefone.value.replace(/\D/g,"");
-      telefone.value = formatPhoneBR(d);
-      validarTelefone(false);
-      updateButton();
-    });
-
-    nome.addEventListener("blur", () => validarNome(true));
-    sobrenome.addEventListener("blur", () => validarSobrenome(true));
-    email.addEventListener("blur", () => validarEmail(true));
-    telefone.addEventListener("blur", () => validarTelefone(true));
-
-    // =========================
-    // SUBMIT
-    // =========================
-    document.getElementById("leadForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-
-      const ok =
-        validarNome(true) &&
-        validarSobrenome(true) &&
-        validarEmail(true) &&
-        validarTelefone(true);
-
-      if(!ok){
-        const firstBad = [nome, sobrenome, email, telefone].find(el => el.classList.contains("is-invalid"));
-        if(firstBad) firstBad.focus();
-        return;
-      }
-
-      // garante sessão ativa
-      try{ sessionStorage.setItem(SESSION_ACTIVE_KEY, "1"); }catch(_){}
-
-      const payload = {
-        nome: nome.value.trim(),
-        sobrenome: sobrenome.value.trim(),
-        nome_completo: `${nome.value.trim()} ${sobrenome.value.trim()}`.trim(),
-        email: email.value.trim(),
-        telefone: telefone.value.trim(),
-        telefone_digits: telefone.value.replace(/\D/g,""),
-        createdAt: new Date().toISOString(),
-        testId: localStorage.getItem(TEST_ID_KEY) || null
-      };
-
-      // ✅ grava em múltiplas keys (compatibilidade)
-      localStorage.setItem(LEAD_KEY_MAIN, JSON.stringify(payload));
-      localStorage.setItem(LEAD_KEY_FALLBACK_1, JSON.stringify(payload));
-      localStorage.setItem(LEAD_KEY_FALLBACK_2, JSON.stringify(payload));
-      localStorage.setItem(LEAD_KEY_FALLBACK_3, JSON.stringify(payload));
-
-      // ✅ vai pra Page1
-      window.location.assign(NEXT_PAGE);
-    });
-
-    updateButton();
-  </script>
+  <div class="sec"><h3>Placar completo</h3>${barras}</div>
+  <div class="actions"><button class="btn btn-o" id="btnMail">Reenviar meu resultado por e-mail</button></div>
+  <p class="note">Resultado de autoconhecimento, ponto de partida pra conversa. Não substitui o mapeamento completo com avaliador. A leitura pra liderança é enviada automaticamente ao concluir.</p>`;
+ $('btnMail').addEventListener('click',()=>enviarEmail(top3,sc,true));
+}
+function buildLaudo(top3,sc,fm){
+ const [a,b,c]=top3,T=TIPOS;
+ const ded=arr=>{const s=new Set(),o=[];arr.forEach(x=>{const k=x.toLowerCase();if(!s.has(k)){s.add(k);o.push(x);}});return o;};
+ const ord=Object.keys(sc).map(Number).sort((x,y)=>sc[y]-sc[x]);
+ const placar=ord.map(t=>`${t} ${T[t].perfil}=${sc[t]}`).join(', ');
+ return `MAPEAMENTO DE POTENCIAIS HUMANOS - GPH\n`+
+ `Nome: ${lead.nome_completo}\nTelefone: ${lead.telefone}\nE-mail: ${lead.email}\n\n`+
+ `TRÍADE: ${a} ${T[a].perfil}, ${b} ${T[b].perfil}, ${c} ${T[c].perfil}\n`+
+ `Força-motriz: ${fm}\n\n`+
+ `PERFIL PRINCIPAL: ${a} · ${T[a].perfil} (Potencial ${T[a].gph})\n`+
+ `- Motivação: ${T[a].motivacao}\n- Medo: ${T[a].medo}\n- Ação automática: ${T[a].acao}\n- Vício a cuidar: ${T[a].vicio}\n\n`+
+ `PARA A LIDERANÇA — como conduzir e vender com esse perfil:\n`+
+ `Onde rende mais: ${ded([...T[a].rende,...T[b].rende]).slice(0,5).join('; ')}\n`+
+ `O que desgasta: ${ded([...T[a].desgasta,...T[b].desgasta]).slice(0,5).join('; ')}\n`+
+ `O que funciona na conversa: ${T[a].convOk}\n`+
+ `O que trava: ${T[a].convTrava}\n`+
+ `Movimento de desenvolvimento: ${T[a].mov}\n\n`+
+ `PLACAR: ${placar}`;
+}
+function buildHTML(top3,sc,fm){
+ const [a,b,c]=top3,T=TIPOS;
+ const ded=arr=>{const s=new Set(),o=[];arr.forEach(x=>{const k=x.toLowerCase();if(!s.has(k)){s.add(k);o.push(x);}});return o;};
+ const ord=Object.keys(sc).map(Number).sort((x,y)=>sc[y]-sc[x]);
+ const placar=ord.map(t=>`${t} ${T[t].perfil} = ${sc[t]}`).join(' &nbsp;·&nbsp; ');
+ const rende=ded([...T[a].rende,...T[b].rende]).slice(0,5).join('; ');
+ const desg=ded([...T[a].desgasta,...T[b].desgasta]).slice(0,5).join('; ');
+ const row=(k,v)=>`<tr><td style="padding:7px 0;color:#64748b;width:42%;vertical-align:top;">${k}</td><td style="padding:7px 0;font-weight:700;color:#0f172a;">${v}</td></tr>`;
+ return `<div style="margin:0;padding:0;background:#f4f4f4;">`+
+ `<div style="max-width:640px;margin:0 auto;padding:20px;font-family:Arial,Helvetica,sans-serif;">`+
+ `<div style="background:#ffffff;border-radius:12px;padding:26px;border:1px solid #e5e7eb;">`+
+ `<div style="font-size:21px;font-weight:900;color:#0F52A0;line-height:1.2;">Mapeamento de Potenciais Humanos - GPH</div>`+
+ `<div style="font-size:13px;color:#64748b;margin-top:4px;">Resultado gerado automaticamente pelo formulário.</div>`+
+ `<div style="border-top:1px solid #e5e7eb;margin:18px 0;"></div>`+
+ `<div style="font-size:12px;color:#64748b;font-weight:800;text-transform:uppercase;letter-spacing:.4px;">Participante</div>`+
+ `<div style="font-size:15px;color:#0f172a;margin-top:3px;">${lead.nome_completo} &nbsp;·&nbsp; ${lead.telefone} &nbsp;·&nbsp; ${lead.email}</div>`+
+ `<div style="background:#eaf2fb;border:1px solid #cfe0f5;border-radius:12px;padding:15px;margin-top:18px;">`+
+ `<div style="font-size:12px;color:#0F52A0;font-weight:800;text-transform:uppercase;letter-spacing:.4px;">Tríade</div>`+
+ `<div style="font-size:17px;color:#0f172a;font-weight:800;margin-top:3px;">${a} · ${T[a].perfil}, ${b} · ${T[b].perfil}, ${c} · ${T[c].perfil}</div>`+
+ `<div style="font-size:13px;color:#64748b;margin-top:5px;">Força-motriz que domina: <b>${fm}</b></div></div>`+
+ `<div style="font-size:16px;font-weight:900;color:#C8102E;margin-top:20px;">Perfil principal: ${a} · ${T[a].perfil} (Potencial ${T[a].gph})</div>`+
+ `<table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:14px;">`+
+ row('Motivação (o que busca)',T[a].motivacao)+row('Medo (o que evita)',T[a].medo)+
+ row('Ação automática',T[a].acao)+row('Vício a cuidar',T[a].vicio)+`</table>`+
+ `<div style="background:#13151b;color:#eef0f4;border-radius:12px;padding:18px;margin-top:20px;line-height:1.5;">`+
+ `<div style="font-size:15px;font-weight:900;color:#ffb15e;">Para a liderança</div>`+
+ `<div style="font-size:12px;color:#ffd9a6;margin-bottom:10px;">Como conduzir e vender com esse perfil</div>`+
+ `<p style="margin:7px 0;font-size:14px;"><b>Onde rende mais:</b> ${rende}</p>`+
+ `<p style="margin:7px 0;font-size:14px;"><b>O que desgasta:</b> ${desg}</p>`+
+ `<p style="margin:7px 0;font-size:14px;"><b>O que funciona na conversa:</b> ${T[a].convOk}</p>`+
+ `<p style="margin:7px 0;font-size:14px;"><b>O que trava:</b> ${T[a].convTrava}</p>`+
+ `<p style="margin:7px 0;font-size:14px;"><b>Movimento de desenvolvimento:</b> ${T[a].mov}</p></div>`+
+ `<div style="font-size:12px;color:#64748b;font-weight:800;text-transform:uppercase;letter-spacing:.4px;margin-top:20px;">Placar completo</div>`+
+ `<div style="font-size:14px;color:#0f172a;margin-top:5px;">${placar}</div>`+
+ `<div style="font-size:11px;color:#94a3b8;margin-top:20px;">Autoconhecimento, ponto de partida pra conversa. Não substitui o mapeamento completo com avaliador.</div>`+
+ `</div></div></div>`;
+}
+const WHATS="555195912176";
+const EJS_SRV="service_676gehg",EJS_TPL="template_jkxxqz5",EJS_KEY="dMy7jYWSeALMDD7TI";
+const AUTO_EMAIL=!/claude\.|claudeusercontent|anthropic/i.test(location.hostname); // liga sozinho no site real; desliga no preview
+function pct(sc){const m=Math.max(...Object.values(sc),1),o={};for(let t=1;t<=9;t++)o[t]=Math.round(sc[t]/m*100);return o;}
+function enviarEmail(top3,sc,manual){
+ if(!manual&&!AUTO_EMAIL)return;
+ const bn=$('mail');if(bn){bn.style.display='block';bn.textContent='Enviando teu resultado...';}
+ const p=pct(sc);
+ const [a,b,c]=top3,T=TIPOS,fmE=FORCA[a];
+ const ded=arr=>{const s=new Set(),o=[];arr.forEach(x=>{const k=x.toLowerCase();if(!s.has(k)){s.add(k);o.push(x);}});return o;};
+ const ord=Object.keys(sc).map(Number).sort((x,y)=>sc[y]-sc[x]);
+ const params={assunto:`Mapeamento GPH - ${lead.nome_completo}`,name:lead.nome_completo,nome_completo:lead.nome_completo,telefone:lead.telefone,email:lead.email,
+  triade:`${a} · ${T[a].perfil}, ${b} · ${T[b].perfil}, ${c} · ${T[c].perfil}`,forca_motriz:fmE,
+  principal:`${a} · ${T[a].perfil} (Potencial ${T[a].gph})`,motivacao:T[a].motivacao,medo:T[a].medo,acao:T[a].acao,vicio:T[a].vicio,
+  rende:ded([...T[a].rende,...T[b].rende]).slice(0,5).join('; '),desgasta:ded([...T[a].desgasta,...T[b].desgasta]).slice(0,5).join('; '),
+  conversa_ok:T[a].convOk,conversa_trava:T[a].convTrava,movimento:T[a].mov,
+  placar:ord.map(t=>`${t} ${T[t].perfil}=${sc[t]}`).join(', '),corpo:buildLaudo(top3,sc,fmE),corpo_html:buildHTML(top3,sc,fmE),
+  t1:p[1],t2:p[2],t3:p[3],t4:p[4],t5:p[5],t6:p[6],t7:p[7],t8:p[8],t9:p[9]};
+ try{emailjs.init(EJS_KEY);emailjs.send(EJS_SRV,EJS_TPL,params,EJS_KEY)
+  .then(()=>{if(bn){bn.textContent='Resultado enviado. Obrigado!';}})
+  .catch(e=>{if(bn)bn.textContent='Não consegui enviar agora. Toque em "Reenviar meu resultado por e-mail".';console.error(e);});
+ }catch(e){if(bn)bn.style.display='none';}
+}
+</script>
 </body>
 </html>
