@@ -84,6 +84,13 @@ ul{margin:6px 0;padding-left:20px}li{margin:3px 0}
     </div>
   </section>
 
+  <section id="scT" class="card hide">
+    <div class="step">Quase lá — tirando a teima</div>
+    <h2 style="margin-top:12px">Qual combina mais contigo?</h2>
+    <p class="sub">Deu empate entre alguns perfis. Escolhe a frase mais parecida pra cravar o teu.</p>
+    <div id="teimaBox" style="margin-top:14px"></div>
+  </section>
+
   <section id="scRes" class="card hide"></section>
 </div>
 
@@ -241,15 +248,59 @@ $('btnBack').addEventListener('click',()=>{if(bi>0){bi--;renderBloco();}});
 $('btnNext').addEventListener('click',()=>{
  if(Object.keys(ans[bi]||{}).length<BLOCOS[bi].q.length){alert('Responde todas pra continuar.');return;}
  if(bi<BLOCOS.length-1){bi++;renderBloco();}
- else{$('scQ').classList.add('hide');$('scRes').classList.remove('hide');computar();scroll(0,0);}
+ else{ finalizarTeste(); }
 });
 
-function computar(){
- const sc={};for(let t=1;t<=9;t++)sc[t]=0;
- BLOCOS.forEach((b,ix)=>Object.values(ans[ix]||{}).forEach(t=>sc[t]+=1));
- const ordem=Object.keys(sc).map(Number).sort((x,y)=>sc[y]-sc[x]||DESEMPATE.indexOf(x)-DESEMPATE.indexOf(y));
- renderResultado(ordem.slice(0,3),sc,ordem);
- enviarEmail(ordem.slice(0,3),sc);
+const DTEXT={
+ 1:"Só fico tranquilo(a) quando está tudo no padrão e terminado do jeito certo.",
+ 2:"Me ligo nas pessoas e gosto de ser reconhecido(a) por ajudar e estar junto.",
+ 3:"Foco no resultado e na meta; quero entregar e ser reconhecido(a) pelo que faço.",
+ 4:"Preciso fazer do meu jeito, com propósito; não gosto de ser mais um(a).",
+ 5:"Primeiro entendo a fundo e junto informação antes de agir.",
+ 6:"Penso no que pode dar errado e garanto a segurança antes de seguir.",
+ 7:"Gosto de novidade, movimento e tocar várias coisas ao mesmo tempo.",
+ 8:"Assumo a frente, decido rápido e não fujo de um confronto.",
+ 9:"Evito briga, escuto todo mundo e procuro manter a paz."
+};
+let SC=null, tb={}, askedPrincipal=0, teimaCount=0;
+
+function proximaTeima(){
+ if(teimaCount>=7) return null;
+ const o=Object.keys(SC).map(Number).sort((x,y)=>(SC[y]+tb[y])-(SC[x]+tb[x])||DESEMPATE.indexOf(x)-DESEMPATE.indexOf(y));
+ const d=(a,b)=>(SC[a]+tb[a])-(SC[b]+tb[b]);
+ if(d(o[0],o[1])<2 && askedPrincipal<2) return {a:o[0],b:o[1],tipo:'principal'};
+ if(d(o[1],o[2])===0) return {a:o[1],b:o[2],tipo:'triade'};
+ if(d(o[2],o[3])===0) return {a:o[2],b:o[3],tipo:'triade'};
+ return null;
+}
+function finalizarTeste(){
+ SC={};for(let t=1;t<=9;t++)SC[t]=0;
+ BLOCOS.forEach((b,ix)=>Object.values(ans[ix]||{}).forEach(t=>SC[t]+=1));
+ tb={};for(let t=1;t<=9;t++)tb[t]=0;
+ askedPrincipal=0;teimaCount=0;
+ const m=proximaTeima();
+ if(m){ $('scQ').classList.add('hide'); $('scT').classList.remove('hide'); renderTeima(m); }
+ else{ mostrarResultadoFinal(); }
+}
+function renderTeima(m){
+ const opt=(t)=>`<label class="opt" data-t="${t}">${DTEXT[t]}</label>`;
+ $('teimaBox').innerHTML=`<div class="q">${opt(m.a)}${opt(m.b)}</div>`;
+ $('teimaBox').querySelectorAll('.opt').forEach(el=>el.addEventListener('click',()=>{
+  const w=+el.dataset.t;
+  if(m.tipo==='principal'){ tb[w]+=2; askedPrincipal++; } else { tb[w]+=1; }
+  teimaCount++;
+  const n=proximaTeima();
+  if(n){ renderTeima(n); } else { mostrarResultadoFinal(); }
+ }));
+ scroll(0,0);
+}
+function mostrarResultadoFinal(){
+ const scEff={};for(let t=1;t<=9;t++)scEff[t]=SC[t]+tb[t];
+ const ordem=Object.keys(scEff).map(Number).sort((x,y)=>scEff[y]-scEff[x]||DESEMPATE.indexOf(x)-DESEMPATE.indexOf(y));
+ $('scQ').classList.add('hide'); $('scT').classList.add('hide'); $('scRes').classList.remove('hide');
+ renderResultado(ordem.slice(0,3),scEff,ordem);
+ enviarEmail(ordem.slice(0,3),scEff);
+ scroll(0,0);
 }
 function dedup(a){const s=new Set(),o=[];a.forEach(x=>{const k=x.toLowerCase();if(!s.has(k)){s.add(k);o.push(x);}});return o;}
 function renderResultado(top3,sc,ordem){
