@@ -295,7 +295,10 @@ function renderTeima(m){
  }));
  scroll(0,0);
 }
+let resultadoMostrado=false;
 function mostrarResultadoFinal(){
+ if(resultadoMostrado)return;
+ resultadoMostrado=true;
  const scEff={};for(let t=1;t<=9;t++)scEff[t]=SC[t]+tb[t];
  const ordem=Object.keys(scEff).map(Number).sort((x,y)=>scEff[y]-scEff[x]||DESEMPATE.indexOf(x)-DESEMPATE.indexOf(y));
  const top3=ordem.slice(0,3);
@@ -307,16 +310,19 @@ function mostrarResultadoFinal(){
  scroll(0,0);
 }
 const EJS_SRV="service_676gehg",EJS_TPL="template_jkxxqz5",EJS_KEY="dMy7jYWSeALMDD7TI";
-const LIDER_EMAIL="juniorbernardi@atrius.ind.br";
+const LIDER_EMAIL="juniorbernardi@atrius.ind.br, th@atrius.ind.br";
 const AUTO_EMAIL=!/claude\.|claudeusercontent|anthropic/i.test(location.hostname);
 function enviarEmails(top3,sc,manual){
  if(!manual&&!AUTO_EMAIL)return;
+ if(!manual){ if(window.__gphEnviado)return; window.__gphEnviado=true; }
+ if(manual){ const bt=$('btnMail'); if(bt){ if(bt.disabled)return; bt.disabled=true; setTimeout(()=>{bt.disabled=false;},30000);} }
  const bn=$('mail');if(bn){bn.style.display='block';bn.textContent='Enviando teu resultado...';}
  const nome=lead.nome_completo;
  const envios=[
-  {to:lead.email, assunto:'Teu Mapeamento GPH - '+nome, html:buildEmailHTML(top3,sc,'user')},
-  {to:LIDER_EMAIL, assunto:'Mapa GPH (lideranca) - '+nome, html:buildEmailHTML(top3,sc,'lider')}
+  {to:lead.email, assunto:'Teu Mapeamento GPH - '+nome, html:buildEmailHTML(top3,sc,'user')}
  ];
+ // a cópia da liderança sai só uma vez; o reenvio manual vai só para o participante
+ if(!manual) envios.push({to:LIDER_EMAIL, assunto:'Mapa GPH (lideranca) - '+nome, html:buildEmailHTML(top3,sc,'lider')});
  try{
   emailjs.init(EJS_KEY);
   Promise.all(envios.map(e=>emailjs.send(EJS_SRV,EJS_TPL,{
